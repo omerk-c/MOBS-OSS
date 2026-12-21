@@ -7,9 +7,9 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class V080Dev1ConsoleContracts(unittest.TestCase):
     def test_version_bump_consistency(self):
-        self.assertEqual(json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version'],'0.8.0-rc.8')
-        self.assertEqual(json.loads((ROOT/'src-tauri/tauri.conf.json').read_text(encoding='utf-8'))['version'],'0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"',(ROOT/'src-tauri/Cargo.toml').read_text(encoding='utf-8'))
+        self.assertEqual(json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version'],'0.8.0-rc.9')
+        self.assertEqual(json.loads((ROOT/'src-tauri/tauri.conf.json').read_text(encoding='utf-8'))['version'],'0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"',(ROOT/'src-tauri/Cargo.toml').read_text(encoding='utf-8'))
 
     def test_console_history_bounded_and_exposed(self):
         runtime=(ROOT/'src-tauri/src/runtime.rs').read_text(encoding='utf-8')

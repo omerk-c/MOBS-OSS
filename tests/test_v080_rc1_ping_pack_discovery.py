@@ -20,10 +20,10 @@ def source(rel: str) -> str:
 
 class RC1Contracts(unittest.TestCase):
     def test_version_consistency(self):
-        self.assertEqual(json.loads(source("package.json"))["version"], "0.8.0-rc.8")
-        self.assertEqual(json.loads(source("src-tauri/tauri.conf.json"))["version"], "0.8.0-rc.8")
-        self.assertEqual(tomllib.loads(source("src-tauri/Cargo.toml"))["package"]["version"], "0.8.0-rc.8")
-        self.assertIn("MOBS v0.8.0-rc.8", source("src/App.tsx"))
+        self.assertEqual(json.loads(source("package.json"))["version"], "0.8.0-rc.9")
+        self.assertEqual(json.loads(source("src-tauri/tauri.conf.json"))["version"], "0.8.0-rc.9")
+        self.assertEqual(tomllib.loads(source("src-tauri/Cargo.toml"))["package"]["version"], "0.8.0-rc.9")
+        self.assertIn("MOBS v0.8.0-rc.9", source("src/App.tsx"))
 
     def test_status_uses_direct_tcp_not_external_status_proxy(self):
         lib, playit, ping = (source(f"src-tauri/src/{x}.rs") for x in ("lib", "playit", "minecraft_ping"))

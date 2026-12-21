@@ -1453,7 +1453,7 @@ function App(){
       <div className="mt-auto mx-2 rounded-lg border border-[#363b41] bg-[#1f2226] px-3.5 py-3">
         <div className="flex items-center gap-2 text-[12px] font-semibold"><span className={`w-2 h-2 rounded-full ${runningCount?'bg-[#a5b8a5]':'bg-[#757b84]'}`}/>{runningCount} {t('active')}</div>
         <p className="text-[11px] text-[#8d949d] mt-1">{t('localManagement')}</p></div>
-      <div className="px-4 pt-4 text-[11px] text-[#6d747c]">MOBS v0.8.0-rc.8 · {t('preview')}</div>
+      <div className="px-4 pt-4 text-[11px] text-[#6d747c]">MOBS v0.8.0-rc.9 · {t('preview')}</div>
     </aside>
     <main className="min-w-0 flex-1"><div className="min-h-screen max-w-[1450px] mx-auto">
       <header className="h-[64px] px-8 flex items-center justify-between border-b border-[#2a2d32]">
@@ -2279,7 +2279,7 @@ function App(){
             <p className="muted">{point.verified&&point.previous_appimage_saved?t('recoveryAppImage'):t('recoveryNoAppImage')}</p>
           </div>)}</div>
           <p className="muted text-[11px]">{t('recoveryManual')}</p>
-        </section><ShellTitle title={t('aboutTitle')} description={t('aboutLead')}/><div className="panel max-w-[800px] p-8"><div className="flex gap-4 items-center"><div className="w-14 h-14 border border-[#737985] rounded-xl grid place-items-center text-2xl font-bold">M</div><div><h2 className="text-xl font-semibold">MOBS — Minecraft Open Build System</h2><p className="muted text-[12px] mt-1">v0.8.0-rc.8 · Tauri 2 / Rust / React / TypeScript</p></div></div>
+        </section><ShellTitle title={t('aboutTitle')} description={t('aboutLead')}/><div className="panel max-w-[800px] p-8"><div className="flex gap-4 items-center"><div className="w-14 h-14 border border-[#737985] rounded-xl grid place-items-center text-2xl font-bold">M</div><div><h2 className="text-xl font-semibold">MOBS — Minecraft Open Build System</h2><p className="muted text-[12px] mt-1">v0.8.0-rc.9 · Tauri 2 / Rust / React / TypeScript</p></div></div>
           <p className="muted mt-7 leading-7">{t('aboutDesc')}</p><div className="border-t border-line mt-6 pt-5 text-[13px] space-y-3"><p><span className="muted">{t('developer')}:</span> omerk-c</p>
             <button className="underline underline-offset-4" onClick={()=>void openUrl('https://github.com/omerk-c/MOBS-OSS').catch(e=>notify(errorText(e)))}>github.com/omerk-c/MOBS-OSS <ExternalLink size={12} className="inline"/></button>
             <p className="muted">{t('license')}</p><p className="muted">{t('disclaimer')}</p></div></div>

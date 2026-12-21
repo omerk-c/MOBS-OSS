@@ -4,7 +4,7 @@
 
 MOBS brings server setup, runtime controls, logs, files, backups and extensions together in one local interface. It is built with Tauri 2, Rust, React and SQLite.
 
-**Current version:** `0.8.0-rc.8` (release candidate). Windows has been tested manually; the project is still in active development. Some features, particularly Playit integration, need further work.
+**Current version:** `0.8.0-rc.9` (release candidate). This prerelease is for testing and is not a stable release. Some features, particularly Playit integration, need further work.
 
 ## Download and install
 

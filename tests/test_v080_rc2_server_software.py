@@ -9,10 +9,10 @@ def src(path):return (ROOT/path).read_text(encoding='utf-8')
 
 class RC2ServerSoftware(unittest.TestCase):
     def test_release_versions_match_every_manifest(self):
-        self.assertEqual(json.loads(src('package.json'))['version'],'0.8.0-rc.8')
-        self.assertEqual(json.loads(src('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.8')
-        self.assertEqual(tomllib.loads(src('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.8')
-        self.assertIn('MOBS v0.8.0-rc.8',src('src/App.tsx'))
+        self.assertEqual(json.loads(src('package.json'))['version'],'0.8.0-rc.9')
+        self.assertEqual(json.loads(src('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.9')
+        self.assertEqual(tomllib.loads(src('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.9')
+        self.assertIn('MOBS v0.8.0-rc.9',src('src/App.tsx'))
 
     def test_backend_registers_software_provider(self):
         self.assertIn('mod server_software;',src('src-tauri/src/lib.rs'))

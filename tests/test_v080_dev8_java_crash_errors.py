@@ -14,10 +14,10 @@ def source(rel): return (ROOT / rel).read_text(encoding="utf-8")
 
 class Dev8SourceContracts(unittest.TestCase):
     def test_version_alignment(self):
-        self.assertEqual(json.loads(source("package.json"))["version"], "0.8.0-rc.8")
-        self.assertIn('version = "0.8.0-rc.8"', source("src-tauri/Cargo.toml"))
-        self.assertEqual(json.loads(source("src-tauri/tauri.conf.json"))["version"], "0.8.0-rc.8")
-        self.assertIn('MOBS v0.8.0-rc.8', source('src/App.tsx'))
+        self.assertEqual(json.loads(source("package.json"))["version"], "0.8.0-rc.9")
+        self.assertIn('version = "0.8.0-rc.9"', source("src-tauri/Cargo.toml"))
+        self.assertEqual(json.loads(source("src-tauri/tauri.conf.json"))["version"], "0.8.0-rc.9")
+        self.assertIn('MOBS v0.8.0-rc.9', source('src/App.tsx'))
 
     def test_official_mojang_metadata_cached_with_version_key(self):
         v = source('src-tauri/src/versions.rs')

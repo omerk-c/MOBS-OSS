@@ -7,9 +7,9 @@ def source(path): return (ROOT/path).read_text(encoding='utf-8')
 class Dev3FileManager(unittest.TestCase):
     def test_version_consistency(self):
         for path in ['package.json','src-tauri/tauri.conf.json']:
-            self.assertEqual(json.loads(source(path))['version'],'0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"',source('src-tauri/Cargo.toml'))
-        self.assertIn('MOBS v0.8.0-rc.8',source('src/App.tsx'))
+            self.assertEqual(json.loads(source(path))['version'],'0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"',source('src-tauri/Cargo.toml'))
+        self.assertIn('MOBS v0.8.0-rc.9',source('src/App.tsx'))
 
     def test_command_registration(self):
         lib=source('src-tauri/src/lib.rs')

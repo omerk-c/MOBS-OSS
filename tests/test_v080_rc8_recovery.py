@@ -11,10 +11,10 @@ def read(name): return (ROOT/name).read_text(encoding='utf-8')
 
 class RecoveryCenterContracts(unittest.TestCase):
     def test_version_bump_matches(self):
-        self.assertEqual(json.loads(read('package.json'))['version'],'0.8.0-rc.8')
-        self.assertEqual(json.loads(read('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.8')
-        self.assertEqual(tomllib.loads(read('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.8')
-        self.assertIn('v0.8.0-rc.8',read('src/splash.ts'))
+        self.assertEqual(json.loads(read('package.json'))['version'],'0.8.0-rc.9')
+        self.assertEqual(json.loads(read('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.9')
+        self.assertEqual(tomllib.loads(read('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.9')
+        self.assertIn('v0.8.0-rc.9',read('src/splash.ts'))
 
     def test_rust_backups_test_initializer_includes_new_lock(self):
         self.assertIn('update_install_lock:tokio::sync::Mutex::new(())',read('src-tauri/src/backups.rs'))

@@ -19,10 +19,10 @@ class Rc3PluginContracts(unittest.TestCase):
         cls.types=source('src/lib/types.ts')
 
     def test_version_bumped_in_all_manifests(self):
-        self.assertEqual(json.loads(source('package.json'))['version'],'0.8.0-rc.8')
-        self.assertEqual(json.loads(source('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"',source('src-tauri/Cargo.toml'))
-        self.assertIn('MOBS v0.8.0-rc.8',self.app)
+        self.assertEqual(json.loads(source('package.json'))['version'],'0.8.0-rc.9')
+        self.assertEqual(json.loads(source('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"',source('src-tauri/Cargo.toml'))
+        self.assertIn('MOBS v0.8.0-rc.9',self.app)
 
     def test_tauri_commands_connected(self):
         lib=source('src-tauri/src/lib.rs')

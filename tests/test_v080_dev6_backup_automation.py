@@ -15,10 +15,10 @@ def code(path):
 
 class Dev6BackupContracts(unittest.TestCase):
     def test_version_and_commands(self):
-        self.assertEqual(json.loads(code('package.json'))['version'], '0.8.0-rc.8')
-        self.assertEqual(json.loads(code('src-tauri/tauri.conf.json'))['version'], '0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"', code('src-tauri/Cargo.toml'))
-        self.assertIn('MOBS v0.8.0-rc.8', code('src/App.tsx'))
+        self.assertEqual(json.loads(code('package.json'))['version'], '0.8.0-rc.9')
+        self.assertEqual(json.loads(code('src-tauri/tauri.conf.json'))['version'], '0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"', code('src-tauri/Cargo.toml'))
+        self.assertIn('MOBS v0.8.0-rc.9', code('src/App.tsx'))
         for command in ['get_backup_status', 'delete_backup', 'create_backup', 'restore_backup', 'set_backup_policy']:
             self.assertIn('backups::'+command, code('src-tauri/src/lib.rs'))
             self.assertIn("'"+command+"'", code('src/App.tsx'))

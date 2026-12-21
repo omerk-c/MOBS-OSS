@@ -11,9 +11,9 @@ def read(path):return (ROOT/path).read_text(encoding='utf-8')
 class Dev5Contracts(unittest.TestCase):
     def test_versions(self):
         for path in ['package.json','src-tauri/tauri.conf.json']:
-            self.assertEqual(json.loads(read(path))['version'],'0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"',read('src-tauri/Cargo.toml'))
-        self.assertIn('MOBS v0.8.0-rc.8',read('src/App.tsx'))
+            self.assertEqual(json.loads(read(path))['version'],'0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"',read('src-tauri/Cargo.toml'))
+        self.assertIn('MOBS v0.8.0-rc.9',read('src/App.tsx'))
 
     def test_sqlite_schema_is_additive_and_disabled_by_default(self):
         source=read('src-tauri/src/storage.rs')

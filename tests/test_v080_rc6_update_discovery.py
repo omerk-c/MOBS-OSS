@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class UpdateDiscoveryTests(unittest.TestCase):
     def read(self, rel):return (ROOT/rel).read_text(encoding='utf8')
     def test_versions_are_aligned(self):
-        self.assertEqual(json.loads(self.read('package.json'))['version'],'0.8.0-rc.8')
-        self.assertEqual(tomllib.loads(self.read('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.8')
-        self.assertEqual(json.loads(self.read('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.8')
+        self.assertEqual(json.loads(self.read('package.json'))['version'],'0.8.0-rc.9')
+        self.assertEqual(tomllib.loads(self.read('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.9')
+        self.assertEqual(json.loads(self.read('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.9')
     def test_real_separate_splash_window(self):
         c = json.loads(self.read('src-tauri/tauri.conf.json'))
         self.assertEqual([w['label'] for w in c['app']['windows']],['main','splashscreen'])

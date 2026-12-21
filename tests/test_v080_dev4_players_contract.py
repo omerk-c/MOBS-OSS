@@ -7,8 +7,8 @@ def source(path):return (ROOT/path).read_text(encoding='utf-8')
 class Dev4PlayersContracts(unittest.TestCase):
     def test_version_bump(self):
         for file in ['package.json','src-tauri/tauri.conf.json']:
-            self.assertEqual(json.loads(source(file))['version'],'0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"',source('src-tauri/Cargo.toml'))
+            self.assertEqual(json.loads(source(file))['version'],'0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"',source('src-tauri/Cargo.toml'))
 
     def test_backend_registration_and_initialized_state(self):
         lib=source('src-tauri/src/lib.rs')

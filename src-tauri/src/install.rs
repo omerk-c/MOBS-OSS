@@ -134,7 +134,7 @@ async fn install_quilt(app:&AppHandle,state:&AppState,java_path:&str,stage:&Path
 
 /// Spigot distributes BuildTools, not ready-to-run server binaries. Run it in
 /// its own staging folder and move only the generated server JAR to the server.
-async fn build_spigot(app:&AppHandle,state:&AppState,java_path:&str,stage:&Path,task:&str,game:&str)->Result<String,String>{
+async fn build_spigot(app:&AppHandle,java_path:&str,stage:&Path,task:&str,game:&str)->Result<String,String>{
     let git=std::process::Command::new("git").arg("--version").output()
         .map_err(|_|"Spigot BuildTools requires Git to be installed".to_string())?;
     if !git.status.success(){return Err("Git is required by Spigot BuildTools".into());}
@@ -240,7 +240,7 @@ pub async fn create_server(app:AppHandle,state:State<'_,AppState>,input:CreateSe
             download(&app,&artifact.url,&jar,&task,artifact.sha256.as_deref(),artifact.sha1.as_deref(),allowed).await?;
             Ok(("jar".into(),jar_name.into()))
         }else if input.loader=="spigot" {
-            let name=build_spigot(&app,&state,java_path,&stage,&task,&input.game_version).await?;
+            let name=build_spigot(&app,java_path,&stage,&task,&input.game_version).await?;
             Ok(("jar".into(),name))
         }else if input.loader=="fabric" {
             progress(&app,&task,"metadata",0,None,"Fabric installer sürümü aranıyor");

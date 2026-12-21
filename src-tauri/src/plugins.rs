@@ -235,7 +235,11 @@ async fn download(http:&reqwest::Client,url:&str,target:&Path,checksum:&str)->Re
     let jar=fs::File::open(target).map_err(|e|e.to_string())?;
     let archive=zip::ZipArchive::new(jar).map_err(|e|format!("Invalid plugin ZIP/JAR: {e}"))?;
     if archive.len()>20_000 {return Err("Plugin JAR has too many entries".into());}
-    let has_plugin_yaml=archive.file_names().any(|n|n=="plugin.yml"||n=="paper-plugin.yml");
+    let mut has_plugin_yaml=false;
+    for entry in archive.file_names() {
+        let entry=entry.map_err(|e|format!("Invalid plugin archive entry name: {e}"))?;
+        has_plugin_yaml|=matches!(entry.as_ref(),"plugin.yml"|"paper-plugin.yml");
+    }
     if !has_plugin_yaml{return Err("JAR has no Bukkit/Paper plugin descriptor".into());}
     Ok(())
 }

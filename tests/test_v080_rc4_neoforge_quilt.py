@@ -40,7 +40,7 @@ class RC4NeoForgeQuilt(unittest.TestCase):
     def test_neoforge_official_installer_must_be_verified(self):
         for code in ['maven.neoforged.net/releases/net/neoforged/neoforge/{build}/neoforge-{build}-installer.jar',
                      'NeoForge Maven SHA-256 is unavailable; refusing unverified installer',
-                     'download(&app,&state,&url,&jar,&task,Some(&checksum)',
+                     'download(&app,&url,&jar,&task,Some(&checksum)',
                      'run_installer(java_path,&jar,&stage).await?', 'forge_args(&stage)?']:
             self.assertIn(code,self.installer)
 
@@ -55,7 +55,7 @@ class RC4NeoForgeQuilt(unittest.TestCase):
                      'url.host_str()==Some("maven.quiltmc.org")',
                      'No verified stable Quilt installer']:
             self.assertIn(code,self.versions)
-        self.assertIn('download(app,state,&url,&installer,task,Some(&checksum)',self.installer)
+        self.assertIn('download(app,&url,&installer,task,Some(&checksum)',self.installer)
 
     def test_quilt_loader_explicit_and_launcher_present(self):
         for code in ['.args(["install","server",game,loader,"--download-server"])',

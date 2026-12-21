@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+html,body,#root { margin: 0; min-height: 100%; width: 100%; background: #121416; color: #e4e6e9; }
+body { font-size: 14px; }
+button,input,select,textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled {cursor: not-allowed;opacity: .45;}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible {outline: 2px solid #adb8c5;outline-offset:3px;}
+button,input,select,textarea { transition: background-color 150ms ease, border-color 150ms ease; }
+::selection {background:#66728077;}
+::-webkit-scrollbar {width:9px;height:9px;}::-webkit-scrollbar-thumb {background:#363a41;border-radius:10px;}
+@layer components {
+  .panel { @apply rounded-xl bg-panel border border-line; }
+  .muted { @apply text-muted; }
+  .field { @apply block w-full rounded-lg border border-line bg-[#141619] text-[#e9ebee] px-3 py-2.5 outline-none focus:border-[#7a858f]; }
+  .label { @apply block text-[12px] font-medium text-[#b1b6bd] mb-2; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#3a3e44] px-4 py-2.5 text-sm font-medium text-[#e3e6ea] bg-[#292c31] hover:bg-[#353940] disabled:opacity-40; }
+  .btn-primary { @apply border-[#d6d8dd] bg-[#d6d8dd] text-[#191b1f] hover:bg-white; }
+  .btn-quiet { @apply bg-transparent border-transparent hover:bg-[#292c31]; }
+  .section-title { @apply text-lg font-semibold tracking-tight text-[#e4e6ea]; }
+  .eyebrow { @apply text-[11px] uppercase tracking-[0.16em] text-[#858a92] font-semibold; }
+  .pill { @apply text-[11px] font-semibold rounded-md border border-[#454a51] px-2 py-1 text-[#c1c5cb]; }
+}
+@media (prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}

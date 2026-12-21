@@ -1,0 +1,13 @@
+MOBS 0.8.0-dev.7 checks (2026-11-11)
+
+- Python regression/source tests: 92 passed.
+- TypeScript/TSX parser: checked src/App.tsx, src/lib/types.ts, src/lib/i18n.ts, src/lib/api.ts, src/main.tsx; no syntax errors.
+- English and Turkish translation dictionaries: 451 keys each, parity checked.
+- ZIP CRC, SHA-256 and source inventory: verified at packaging.
+
+NOT EXECUTED IN THIS ENVIRONMENT
+- npm run build / tsc --noEmit: node_modules unavailable; npm --offline cannot resolve @tauri-apps/api.
+- cargo check / cargo test / Tauri bundling: Rust/Cargo toolchain not installed.
+- Live Modrinth API requests, Minecraft server runtime and Windows/Linux tests: not executed.
+
+This is an uncompiled, unverified development source snapshot. Run commands in README on your machine.

@@ -1,0 +1,2 @@
+# Contributing to MOBS
+Thank you for helping. Open an issue describing the problem or feature, include Minecraft/loader/Java versions, reproduction steps, and sanitized logs. Use focused PRs with tests. Contributors must have rights to submit their code and accept the project's licensing/contribution policy. Before accepting substantial external contributions, the maintainer should decide whether a CLA or DCO is needed for future dual licensing.

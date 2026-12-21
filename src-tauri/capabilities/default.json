@@ -1,0 +1,36 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "MOBS desktop main window with application commands",
+  "windows": [
+    "main",
+    "splashscreen"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://www.minecraft.net/eula"
+        },
+        {
+          "url": "https://github.com/omerk-c/MOBS-OSS"
+        },
+        {
+          "url": "https://playit.gg/download"
+        },
+        {
+          "url": "https://playit.gg/account"
+        },
+        {
+          "url": "https://playit.gg/terms"
+        },
+        {
+          "url": "https://github.com/omerk-c/MOBS-OSS/releases/tag/*"
+        }
+      ]
+    }
+  ]
+}

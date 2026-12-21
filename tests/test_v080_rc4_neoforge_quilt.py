@@ -17,9 +17,9 @@ class RC4NeoForgeQuilt(unittest.TestCase):
 
     def test_version_tag_consistency(self):
         for f in ['package.json','src-tauri/tauri.conf.json']:
-            self.assertEqual(json.loads(src(f))['version'],'0.8.0-rc.8')
-        self.assertEqual(tomllib.loads(src('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.8')
-        self.assertIn('v0.8.0-rc.8',self.ui)
+            self.assertEqual(json.loads(src(f))['version'],'0.8.0-rc.9')
+        self.assertEqual(tomllib.loads(src('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.9')
+        self.assertIn('v0.8.0-rc.9',self.ui)
 
     def test_plugin_unneeded_mut_warning_fixed(self):
         plugin=src('src-tauri/src/plugins.rs')

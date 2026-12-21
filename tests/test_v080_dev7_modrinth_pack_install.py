@@ -14,10 +14,10 @@ def read(p): return (ROOT / p).read_text(encoding='utf-8')
 
 class Dev7ModpackContracts(unittest.TestCase):
     def test_versions_consistent(self):
-        self.assertEqual(json.loads(read('package.json'))['version'], '0.8.0-rc.8')
-        self.assertEqual(json.loads(read('src-tauri/tauri.conf.json'))['version'], '0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"', read('src-tauri/Cargo.toml'))
-        self.assertIn('MOBS v0.8.0-rc.8', read('src/App.tsx'))
+        self.assertEqual(json.loads(read('package.json'))['version'], '0.8.0-rc.9')
+        self.assertEqual(json.loads(read('src-tauri/tauri.conf.json'))['version'], '0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"', read('src-tauri/Cargo.toml'))
+        self.assertIn('MOBS v0.8.0-rc.9', read('src/App.tsx'))
 
     def test_online_commands_registered_and_invoked(self):
         lib = read('src-tauri/src/lib.rs')

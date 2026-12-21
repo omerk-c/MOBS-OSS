@@ -39,8 +39,8 @@ class RC1CompileHotfix(unittest.TestCase):
         self.assertNotRegex(section,r'let v=br#')
 
     def test_version_stays_rc1_and_publishing_remains_manual(self):
-        self.assertIn('"version": "0.8.0-rc.8"',code('package.json'))
-        self.assertIn('"version": "0.8.0-rc.8"',code('src-tauri/tauri.conf.json'))
+        self.assertIn('"version": "0.8.0-rc.9"',code('package.json'))
+        self.assertIn('"version": "0.8.0-rc.9"',code('src-tauri/tauri.conf.json'))
         self.assertIn('not published',code('PATCH_NOTES_0.8.0-rc.1_compile_hotfix.md').lower())
 
 if __name__=='__main__': unittest.main()

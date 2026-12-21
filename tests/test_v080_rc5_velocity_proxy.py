@@ -14,9 +14,9 @@ def source(name:str)->str: return (ROOT/name).read_text(encoding='utf-8')
 
 class VelocitySourceContracts(unittest.TestCase):
     def test_versions_are_consistent(self):
-        self.assertEqual(json.loads(source('package.json'))['version'],'0.8.0-rc.8')
-        self.assertEqual(tomllib.loads(source('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.8')
-        self.assertEqual(json.loads(source('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.8')
+        self.assertEqual(json.loads(source('package.json'))['version'],'0.8.0-rc.9')
+        self.assertEqual(tomllib.loads(source('src-tauri/Cargo.toml'))['package']['version'],'0.8.0-rc.9')
+        self.assertEqual(json.loads(source('src-tauri/tauri.conf.json'))['version'],'0.8.0-rc.9')
 
     def test_velocity_has_separate_release_list_not_mojang_versions(self):
         s=source('src-tauri/src/server_software.rs')

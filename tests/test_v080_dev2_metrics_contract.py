@@ -13,9 +13,9 @@ def read(rel): return (ROOT/rel).read_text(encoding='utf-8')
 class Dev2MetricsContracts(unittest.TestCase):
     def test_version_numbers_are_consistent(self):
         for file in ['package.json','src-tauri/tauri.conf.json']:
-            self.assertEqual(json.loads(read(file))['version'],'0.8.0-rc.8')
-        self.assertIn('version = "0.8.0-rc.8"',read('src-tauri/Cargo.toml'))
-        self.assertIn('MOBS v0.8.0-rc.8',read('src/App.tsx'))
+            self.assertEqual(json.loads(read(file))['version'],'0.8.0-rc.9')
+        self.assertIn('version = "0.8.0-rc.9"',read('src-tauri/Cargo.toml'))
+        self.assertIn('MOBS v0.8.0-rc.9',read('src/App.tsx'))
 
     def test_registers_process_metrics_and_handles_test_appstate(self):
         lib=read('src-tauri/src/lib.rs')
